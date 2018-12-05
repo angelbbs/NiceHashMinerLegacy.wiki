@@ -4,17 +4,19 @@ Based on FF11 code by @angelbbs and his own overclock script.
 
 ```
 @echo off
-rem *** Place this script in the folder of miner you want to apply ovreclocking to ***
+REM *** Place this script in the folder of miner you want to apply ovreclocking to ***
 
-rem *** Set RUN=TRUE to enable this command script ***
+REM *** Set RUN=TRUE to enable this command script ***
 SET RUN=TRUE
-rem *** Set NOVISIBLE=TRUE to hide command window  ***
+REM *** Set NOVISIBLE=TRUE to hide command window  ***
 SET NOVISIBLE=TRUE
 
 SetLocal EnableDelayedExpansion
 SET LOG=logs/nhml-oc.log
-REM * Miner name is just for logs, does not influence anything *
-for %%a in ("%~dp0\.") do SET "MINER=%%~nxa"
+REM Miner name is just for logs, does not influence anything
+REM SET MINER=T-Rex
+REM Use miner directory name as miner name:
+FOR %%a in ("%~dp0\.") DO SET "MINER=%%~nxa"
 SET PLATFORM=%1
 SET MMODE=%2
 SET ALGO=%3
@@ -37,25 +39,29 @@ REM *** Call OC subroutine with "CoreClock MemoryClock PowerTarget" as parameter
 REM *** My cards are: GPU0 - ASUS ROG Strix GTX1080Ti                             ***
 REM ***               GPU1 - Inno3D iChill HerculeZ X3 GTX1070                    ***
 IF /I "%ALGO%"=="x16r" (
-	if "!GPU!"=="0" call :OC 150 0 65
-	if "!GPU!"=="1" call :OC 140 0 70
+	IF "!GPU!"=="0" call :OC 150 0 65
+	IF "!GPU!"=="1" call :OC 140 0 70
 
 ) ELSE IF /I "%ALGO%"=="skunk" (
-	if "!GPU!"=="0" call :OC 170 -502 65
-	if "!GPU!"=="1" call :OC 150 -600 70
+	IF "!GPU!"=="0" call :OC 170 -502 65
+	IF "!GPU!"=="1" call :OC 150 -600 70
 
 ) ELSE IF /I "%ALGO%"=="CryptoNightHeavy" (
-	if "!GPU!"=="0" call :OC 90 500 65
-	if "!GPU!"=="1" call :OC 100 450 70
+	IF "!GPU!"=="0" call :OC 90 500 65
+	IF "!GPU!"=="1" call :OC 100 450 70
 
 ) ELSE IF /I "%ALGO%"=="CryptoNightV8" (
-	if "!GPU!"=="0" call :OC 90 500 65
-	if "!GPU!"=="1" call :OC 100 450 70
+	IF "!GPU!"=="0" call :OC 90 500 65
+	IF "!GPU!"=="1" call :OC 100 450 70
+
+) ELSE IF /I "%ALGO%"=="ZHash" (
+	IF "!GPU!"=="0" call :OC 150 500 65
+	IF "!GPU!"=="1" call :OC 130 500 70
 
 ) ELSE (
 	echo Undefined Algorithm=%ALGO%, Default OC & SET ALGO=DEFAULT
-	if "!GPU!"=="0" call :OC 110 450 65
-	if "!GPU!"=="1" call :OC 110 450 70
+	IF "!GPU!"=="0" call :OC 110 450 65
+	IF "!GPU!"=="1" call :OC 110 450 70
 ))
 goto :end
 
@@ -69,14 +75,14 @@ goto :end
 SET CORECLOCK=%1
 SET MEMCLOCK=%2
 SET PT=%3
-rem I use GNU date to get nicely formatted date and time. http://gnuwin32.sourceforge.net/packages/coreutils.htm
+REM I use GNU date to get nicely formatted date and time. http://gnuwin32.sourceforge.net/packages/coreutils.htm
 C:\Unix\bin\date.exe +"[%%Y-%%m-%%d %%T] [INFO] OverClock GPU%GPU%: core=%CORECLOCK%	memory=%MEMCLOCK%	power=%PT%  (%MINER% %ALGO%)" >> %LOG%
 C:\Utils\OverClock\nvidiaInspector.exe -setBaseClockOffset:%GPU%,0,%CORECLOCK% -setMemoryClockOffset:%GPU%,0,%MEMCLOCK% -setPowerTarget:%GPU%,%PT%
 GOTO:EOF
 
 :end
 echo end
-rem Do NOT disable this delay
+REM Do NOT disable this delay
 timeout /t 2 /nobreak
 exit
 ```
