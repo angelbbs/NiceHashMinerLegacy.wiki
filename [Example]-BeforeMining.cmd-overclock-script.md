@@ -13,6 +13,7 @@ SET NOVISIBLE=TRUE
 
 SetLocal EnableDelayedExpansion
 SET LOG=logs/nhml-oc.log
+REM * Miner name is just for logs, does not influence anything *
 SET MINER=CryptoDredge
 SET PLATFORM=%1
 SET MMODE=%2
