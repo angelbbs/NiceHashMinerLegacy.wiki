@@ -14,7 +14,7 @@ SET NOVISIBLE=TRUE
 SetLocal EnableDelayedExpansion
 SET LOG=logs/nhml-oc.log
 REM * Miner name is just for logs, does not influence anything *
-SET MINER=CryptoDredge
+for %%a in ("%~dp0\.") do SET "MINER=%%~nxa"
 SET PLATFORM=%1
 SET MMODE=%2
 SET ALGO=%3
